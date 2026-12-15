@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a475df4f91ceb018fb62339a9b76b43bb916f629f0bcaa021e81e447146e678a",
-      "source": {
-        "revision": "14ee7e10a7f281a2507a50da49cfcbd45e4d452a",
-        "path": "README.md",
-        "sha256": "eddcdd2fd627e7dbd03d9b2a0f6ac85cd183e244e6d5486c175401abd9cf29ed",
-        "authors": [
-          "William Zhao"
-        ],
-        "locator": "Section 5, Table 4, A007317 row, second pair, and the conjecture sentence below the table (printed and PDF page 21).",
-        "prior_credit": "William Zhao proposed this enumeration in Table 4 and identified the sequence as OEIS A007317."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\operatorname{SC}_{3\\underline{12},\\,\\underline{12}3}$ be the right-greedy stack-sorting map whose stack avoids both vincular patterns $3\\underline{12}$ and $\\underline{12}3$. Let $\\operatorname{Sort}_n(\\operatorname{SC}_{3\\underline{12},\\,\\underline{12}3})$ be its sorting class of length $n$, consisting of the permutations in $\\mathfrak{S}_n$ whose output avoids the classical pattern $231$. Does the following identity hold for every positive integer $n$?\n\n$$\n\\left|\\operatorname{Sort}_n(\\operatorname{SC}_{3\\underline{12},\\,\\underline{12}3})\\right|=\\sum_{i=0}^{n-1}\\binom{n-1}{i}C_i\n$$\n\nHere $C_i$ is the $i$-th Catalan number with $C_0=1$. Zhao identifies these counts with OEIS A007317.",
@@ -35,7 +23,43 @@
           "title": "Zhao 关于同时规避 3-12 和 12-3 的栈的卡特兰二项和猜想",
           "value": "本题要求精确枚举先经过同时规避两个相邻约束模式的栈、再由 West 栈排成恒等排列的输入。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Length zero is outside the conjecture. At length one the unique input qualifies and the sum is C₀. At length two both inputs qualify. No forbidden triple can form in lists of length below three. Both pattern checks respect their one possible adjacency requirement at any larger length.",
+        "correspondence": {
+          "conclusion": "The sorting class cardinality is the sum of binomial(n − 1,i) times the i-th Catalan number, for i from 0 through n − 1 inclusive.",
+          "correspondence": "The page image fixes the left-to-right order of the row and the exact underline groups. The Lean blocking tests apply the two corresponding strict-order tests after prepending the pending entry. Its 231 test allows arbitrary gaps. The top-level statement filters all permutations by this output test and uses the printed range and summand.",
+          "definitions": "Use Zhao’s vincular adjacency convention from Section 2.1 and the right-greedy stack convention of Sections 1 and 5. Read the stack top to bottom. Class membership is output avoidance of classical 231 by Section 3, Lemma 3.1.",
+          "hypotheses": "The input is any permutation of length n and n is positive. The first stack starts empty and avoids both specified patterns throughout.",
+          "reviewer": "site-review-WlluXb_mwN9R3qyn1AeNLaMk0IE8NwQ09W40dnsJ2Yk",
+          "scope": "The first A007317 pair has the classical-132 machine because its first-two adjacency restriction is equivalent to classical 132 avoidance by Zhao Lemma 2.2 and Corollary 2.3, which also implies the other 132 avoidance constraint. Zhao Theorem 3.23 and Corollary 3.26, citing Cerbai et al. Corollary 4.10, supply its full formula. The input 2314 yields 1432 for the second pair and 3412 for the first pair, giving different sorting-class membership. The batch public record for L4H-20261209-055402-155D-ZhaoThreeVincularStackSortingClassesAndOutputs records a proof of Zhao’s Conjecture 5.1 on page 20, for sorting classes and outputs on sortable inputs of the three single-pattern 312 machines. The frozen Table 4 target imposes the additional 12-3 restriction and asserts a cardinality. The saved references give Zhao the original-conjecture role and list OEIS A007317 as sequence background. The available located materials establish neither a published proof of the full cardinality for the second pair nor a separate permanent record of this exact target.\n\nThe second and third pairs have equal sorting classes at every length. Compare the two machines until their first different decision on a pending value x and common stack S. An occurrence of 3-12 implies a classical 312 occurrence. A classical 312 occurrence also gives an occurrence of 31-2, since before its third entry there is an adjacent descent from above that entry to below it. Thus only the third-pair machine can reject while the second-pair machine accepts, since both also test 12-3. At such a decision the new 31-2 occurrence uses x, the current top t, and a later value b with t < b < x. There must be a value larger than x between t and b. Otherwise an adjacent ascent on the way from t to b would trigger 3-12. Let y be the first such larger value. Its predecessor is smaller than x. The common 12-3 avoidance means there is no later value larger than y, since that predecessor and y form an adjacent ascent. The third-pair machine either pushes x before reaching y or pushes it upon reaching y. At y, x < y rules out 31-2 at the new top, and absence of a later value larger than y rules out 12-3. In either execution x, y and b are then together in the stack in that order, so their output order is x, y, b, a classical 231. Every divergent input is therefore outside both sorting classes. For a concrete divergence, input 2413 yields 3142 and 1342 for the second and third pairs, and both outputs contain 342. The third-pair candidate is present in the batch with no permanent ID in the available records. This equivalence connects it to L4H-20261215-062242-2CFA-ZhaoTwoVincularPatternsCatalanBinomialSum.\n\nThe third-pair stack also equals the stack avoiding both classical 123 and classical 312. Under classical 312 avoidance, a classical 123 occurrence a < b < c has all entries between the positions of a and b below c. An intervening value above c together with b,c would give 312. An adjacent ascent between a and b therefore gives 12-3 with the later c. Zhao’s page 21 refers generally to Baril–Cerbai–Khalil–Vajnovszki [2] and Berlow [3] for classical pairs. The exact enumeration for the classical 123 and 312 pair was not verified in those references from the available materials. The read request for DOI 10.1016/j.ipl.2021.106138 failed at DNS resolution.",
+          "source_statement": "William Zhao, arXiv:2410.17057v1 (19 October 2024), Section 5, Table 4, A007317 row, second pair, printed and PDF page 21. The sentence immediately below the table reads “We leave the proof of these results tabulated in Table 4 as conjectures.”"
+        },
+        "dependencies": "The fixed PDF and page 21 image locate the source. The frozen README and revision 1 administrative readback supply the verified English fields, and the same readback supplies the Chinese fields. The deployed KaTeX 0.19.1 module strictly renders the 12 statement formulas and three assumption formulas in each language. Lean’s target imports Mathlib for permutations, finite sets, binomial coefficients and Catalan numbers. The Lean assessment is a source-level review.",
+        "domains": "Permutations in S_n correspond to Equiv.Perm (Fin n) by shifting every label down by one. The input and stack are lists of distinct order-preserving labels. The theorem counts over all positive n and uses natural indices and counts.",
+        "evidence": {
+          "audit_sha256": "ca74f73e6421f4296bc74b1f11b378edeb56540875e6ad0bd93643850b95b07e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "60844481dd76038e17e756e5bb93128a6fadf6aed4f00a1f0a18d68cb4b82d10"
+        },
+        "nonvacuity": "Every positive n has finitely many permutations, and the guard is satisfied at each such length. At lengths one and two the sorting class contains all inputs. At length three the class has both accepted and rejected inputs. Independent enumeration checks the equality at the seven lengths from one through seven.",
+        "preparer": "site-publication-14ee7e10a7f281a2507a50da49cfcbd45e4d452a",
+        "reviewer": "site-review-WlluXb_mwN9R3qyn1AeNLaMk0IE8NwQ09W40dnsJ2Yk",
+        "source_sha256": "eddcdd2fd627e7dbd03d9b2a0f6ac85cd183e244e6d5486c175401abd9cf29ed",
+        "target_digest": "a475df4f91ceb018fb62339a9b76b43bb916f629f0bcaa021e81e447146e678a"
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Table 4, A007317 row, second pair, and the conjecture sentence below the table (printed and PDF page 21).",
+        "path": "README.md",
+        "prior_credit": "William Zhao proposed this enumeration in Table 4 and identified the sequence as OEIS A007317.",
+        "revision": "14ee7e10a7f281a2507a50da49cfcbd45e4d452a",
+        "sha256": "eddcdd2fd627e7dbd03d9b2a0f6ac85cd183e244e6d5486c175401abd9cf29ed"
+      },
+      "state": "ready",
+      "target_digest": "a475df4f91ceb018fb62339a9b76b43bb916f629f0bcaa021e81e447146e678a"
     }
   }
 }
