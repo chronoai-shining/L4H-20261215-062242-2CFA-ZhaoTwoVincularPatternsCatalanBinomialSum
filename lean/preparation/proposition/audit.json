@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The printed and PDF page numbers are both 21. The conjecture sentence directly follows Table 4.",
+      "clause": "source-location",
+      "conclusion": "The header comment in Target.lean and the English and Chinese administrative source fields point to this exact pair.",
+      "definitions": "The row identifies the first stack by its pair of forbidden vincular patterns. Its caption identifies sorting-class cardinalities.",
+      "dependencies": "Fixed arXiv:2410.17057v1, page 21 visual original, and the saved administrative readback at revision 1.",
+      "hypotheses": "Section 2.1 uses positive lengths, and Section 3 takes the union over n ≥ 1.",
+      "nonvacuity": "The table gives a specific closed numerical equality for each positive length, with two fixed restrictions.",
+      "quantifiers": "All positive lengths in the second pattern pair of the A007317 row.",
+      "scope_and_credit": "William Zhao is the proposer. The dated preprint is from 19 October 2024. A007317 is the sequence cited in the table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero is outside the paper’s range. Length one is included. The assertion has no upper bound on n.",
+      "clause": "permutations-and-positive-length",
+      "conclusion": "The quantified cardinality is the number of admissible inputs of exactly length n, counted once each.",
+      "definitions": "Equiv.Perm (Fin n) represents a bijection of the n indexed positions. Reading the images in index order lists each value once.",
+      "dependencies": "Mathlib’s Fin, Equiv.Perm, finite enumeration and cardinality.",
+      "hypotheses": "Subtracting one from each symbol identifies the paper’s permutations of 1 through n with the zero-based representation and preserves strict comparisons.",
+      "nonvacuity": "Every positive n has permutations. The one-element permutation meets the output criterion.",
+      "quantifiers": "For every n in the natural numbers, the equality is required under 0 < n. The filter ranges over all permutations of Fin n.",
+      "scope_and_credit": "The formal domain agrees with Zhao’s positive lengths and the decoded bilingual statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An old stack of length zero or one supplies no adjacent pair. In a longer stack, the pair can start anywhere below the proposed top.",
+      "clause": "three-twelve-adjacency",
+      "conclusion": "The push is blocked by this pattern precisely when an adjacent ascending pair below the new top lies entirely below its value.",
+      "definitions": "If the pair is a,b from top to bottom, a < b < next gives the relative order 312 on next,a,b.",
+      "dependencies": "List.zip with stack.tail pairs consecutive old entries. List.any and decide express the existential test.",
+      "hypotheses": "The old stack avoids both patterns. Any newly created occurrence must include the proposed top as its first entry.",
+      "nonvacuity": "With next=3 and stack [1,2], this test is true.",
+      "quantifiers": "The test searches every adjacent pair in the old stack beneath the proposed new top.",
+      "scope_and_credit": "The underline is beneath the last two positions in the second pair’s 312 pattern on the page 21 image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack fails immediately. A singleton old stack supplies no later entry. The third position can be arbitrarily far below the adjacent pair.",
+      "clause": "twelve-three-adjacency",
+      "conclusion": "The push is blocked by this pattern precisely when the new adjacent pair extends to an increasing triple.",
+      "definitions": "The new top and old top are adjacent by construction. The inequalities next < top < later give relative order 123.",
+      "dependencies": "List.any and decide express a later larger entry and the strict comparison for the adjacent pair.",
+      "hypotheses": "The old stack already avoids the pattern, so any new occurrence starts with the proposed top.",
+      "nonvacuity": "With next=1 and stack [2,3], this test is true.",
+      "quantifiers": "After a nonempty old stack supplies its top, the test searches all deeper entries for the third member.",
+      "scope_and_credit": "The underline is beneath the first two positions in the second pair’s 123 pattern on the page 21 image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On an empty stack, the pending entry is pushed and the emitted list is empty. Each blocked retry strictly shortens the stack.",
+      "clause": "right-greedy-push",
+      "conclusion": "A permitted push occurs immediately. A blocked push emits the old top and retries the very same input entry on the shorter stack.",
+      "definitions": "The stack is listed in top-to-bottom order. The disjunction means either forbidden occurrence is sufficient to trigger a pop.",
+      "dependencies": "The two blocking predicates and the recursive call on the tail of the stack.",
+      "hypotheses": "The stack starts empty. A permitted push preserves avoidance. A top pop only removes a prefix and preserves the relative order and adjacency of the remaining suffix.",
+      "nonvacuity": "For pending 3 and old stack [1,2], the first test blocks, 1 is emitted, and the same 3 is pushed onto [2].",
+      "quantifiers": "For each pending input, repeat the push test after every pop until the push succeeds.",
+      "scope_and_credit": "Zhao’s right-greedy convention in the introduction and Section 5 is applied to both restrictions simultaneously.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no input pending, the whole current stack is returned. If the stack is also empty, the output is empty.",
+      "clause": "drain-and-output-order",
+      "conclusion": "Concatenation places these pops before output from the remaining input and before the final drain.",
+      "definitions": "Each recursive input step consumes the pending entry after its push operation. At the end, the top-to-bottom list is the drain order.",
+      "dependencies": "The greedy push operation, List append and the end-of-input case of the recursion.",
+      "hypotheses": "The stack operation returns the updated stack and the entries popped during retries in their emission order.",
+      "nonvacuity": "The initial state is empty and each input entry eventually occurs once in the output, either during a pop or in the terminal drain.",
+      "quantifiers": "Process the full input in its given order and retain all emissions in chronological order.",
+      "scope_and_credit": "This implements the terminal drain in the frozen assumptions and the permutation-valued output of Zhao’s stack map.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lists shorter than three contain no such triple. Skipping candidates allows both gaps to be larger than one.",
+      "clause": "classical-output-avoidance",
+      "conclusion": "The two recursions search all increasing position triples and detect exactly a classical 231 occurrence.",
+      "definitions": "For values a,b,c in that position order, c < a < b is relative pattern 231.",
+      "dependencies": "The recursive search, List.any and decidable strict comparisons of natural numbers.",
+      "hypotheses": "The output is a list of distinct permutation entries, so the strict order comparisons determine the ranks.",
+      "nonvacuity": "The test accepts an occurrence in [2,4,3,1], using the first, second and fourth positions.",
+      "quantifiers": "The recursion searches any three strictly ordered output positions, with no bounds on the two gaps beyond the list length.",
+      "scope_and_credit": "Zhao’s Section 3, Lemma 3.1, credits Knuth for the classical 231 criterion for West’s stack to return the identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 and n=2, all respective 1 and 2 permutations qualify because the output is too short to contain a triple.",
+      "clause": "sorting-class",
+      "conclusion": "The Boolean negation selects precisely the permutations whose first-stack output avoids the classical pattern 231.",
+      "definitions": "List.finRange n provides indexing in input order. Taking each image’s value yields the order-isomorphic zero-based input.",
+      "dependencies": "Equiv.Perm, List.finRange, the stack map and the classical 231 predicate.",
+      "hypotheses": "The original machine starts with an empty stack, and its output feeds West’s stack. Lemma 3.1 identifies the latter’s successful inputs as Av(231).",
+      "nonvacuity": "At n=3 the input 132 yields output 231 and is excluded, while the increasing input qualifies.",
+      "quantifiers": "For each permutation of exactly n positions, the filter applies the avoidance test to its entire output.",
+      "scope_and_credit": "The condition concerns the input sorting class for the exact pair, as in the Table 4 caption and Section 3 definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the sum consists of binomial(0,0) times C₀ = 1. At n=2 the sum is C₀ + C₁ = 2. At n=0 the range would be empty, and the guard excludes that length.",
+      "clause": "catalan-binomial-cardinality",
+      "conclusion": "The displayed equality matches the Table 4 binomial Catalan sum, with precisely the printed bounds and factors.",
+      "definitions": "Finset.card counts the filtered permutations. Nat.choose (n - 1) i and catalan i are the two factors in each summand.",
+      "dependencies": "Mathlib’s Finset.range, natural binomial coefficients, Catalan numbers and finite sums. The finite calculation checks these seven lengths.",
+      "hypotheses": "Positive n makes natural subtraction agree with n minus one. The quantified proposition includes every n ≥ 1.",
+      "nonvacuity": "Independent enumeration at lengths 1 through 7 gives 1, 2, 5, 15, 51, 188, 731, matching the formula at those lengths.",
+      "quantifiers": "One equality per positive integer n, summing once over each natural i with 0 ≤ i < n.",
+      "scope_and_credit": "Zhao Theorem 3.23 and Corollary 3.26 cover the classical 132 machine and the equivalent first pair in this row. The independent equivalence argument in review_scope covers the second and third pairs. Their common cardinality formula remains the assertion being registered.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "60844481dd76038e17e756e5bb93128a6fadf6aed4f00a1f0a18d68cb4b82d10",
+  "repository": "lean4human/L4H-20261215-062242-2CFA-ZhaoTwoVincularPatternsCatalanBinomialSum",
+  "reviewer_operation": "site-review-WlluXb_mwN9R3qyn1AeNLaMk0IE8NwQ09W40dnsJ2Yk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen proposition captures the exact identity posed for the second pair of the A007317 row. Zhao writes “We leave the proof of these results tabulated in Table 4 as conjectures.” The visual table fixes the second pair, the first underline on positions two and three of 312 and the second on positions one and two of 123. Sections 1, 2.1 and 3 specify the underlying right-greedy stack, the adjacency convention, and the classical 231 output criterion. The target checks each part of the definition, quantifies over all positive lengths and expresses the full cardinality equality using the same sum. A proof establishes this exact conjecture and a refutation disproves it. The English README and administrative record use identical relevant fields. The saved Chinese translation has the same mathematical content, and the supplied deployment-version KaTeX module parses all formulas in both languages. The saved conjecture role, conjecture form and open-question registration reflect the original version and the verified coverage. The equivalent third pair and the exact limits of the earlier single-pattern and first-pair results are documented in review_scope.",
+  "source_digest": "eddcdd2fd627e7dbd03d9b2a0f6ac85cd183e244e6d5486c175401abd9cf29ed",
+  "target_id": "proposition"
+}
