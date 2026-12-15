@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-062242-2CFA-ZhaoTwoVincularPatternsCatalanBinomialSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a475df4f91ceb018fb62339a9b76b43bb916f629f0bcaa021e81e447146e678a",
+      "source": {
+        "revision": "14ee7e10a7f281a2507a50da49cfcbd45e4d452a",
+        "path": "README.md",
+        "sha256": "eddcdd2fd627e7dbd03d9b2a0f6ac85cd183e244e6d5486c175401abd9cf29ed",
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "Section 5, Table 4, A007317 row, second pair, and the conjecture sentence below the table (printed and PDF page 21).",
+        "prior_credit": "William Zhao proposed this enumeration in Table 4 and identified the sequence as OEIS A007317."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\operatorname{SC}_{3\\underline{12},\\,\\underline{12}3}$ be the right-greedy stack-sorting map whose stack avoids both vincular patterns $3\\underline{12}$ and $\\underline{12}3$. Let $\\operatorname{Sort}_n(\\operatorname{SC}_{3\\underline{12},\\,\\underline{12}3})$ be its sorting class of length $n$, consisting of the permutations in $\\mathfrak{S}_n$ whose output avoids the classical pattern $231$. Does the following identity hold for every positive integer $n$?\n\n$$\n\\left|\\operatorname{Sort}_n(\\operatorname{SC}_{3\\underline{12},\\,\\underline{12}3})\\right|=\\sum_{i=0}^{n-1}\\binom{n-1}{i}C_i\n$$\n\nHere $C_i$ is the $i$-th Catalan number with $C_0=1$. Zhao identifies these counts with OEIS A007317.",
+          "title": "Zhao’s Catalan binomial sum for the 3-12 and 12-3 stack",
+          "value": "It asks for an exact enumeration of the permutations sorted through this pair of vincular stack restrictions followed by West’s stack."
+        },
+        "zh": {
+          "statement": "设 $\\operatorname{SC}_{3\\underline{12},\\,\\underline{12}3}$ 为右贪心栈排序映射，其栈同时规避两个相邻约束模式 $3\\underline{12}$ 和 $\\underline{12}3$。其长度为 $n$ 的排序类 $\\operatorname{Sort}_n(\\operatorname{SC}_{3\\underline{12},\\,\\underline{12}3})$ 由 $\\mathfrak{S}_n$ 中经此映射后输出规避经典模式 $231$ 的排列构成。问对每个正整数 $n$，下式是否成立？\n\n$$\n\\left|\\operatorname{Sort}_n(\\operatorname{SC}_{3\\underline{12},\\,\\underline{12}3})\\right|=\\sum_{i=0}^{n-1}\\binom{n-1}{i}C_i\n$$\n\n其中 $C_i$ 是第 $i$ 个卡特兰数，$C_0=1$。Zhao 在表中将这些计数对应到 OEIS A007317。",
+          "title": "Zhao 关于同时规避 3-12 和 12-3 的栈的卡特兰二项和猜想",
+          "value": "本题要求精确枚举先经过同时规避两个相邻约束模式的栈、再由 West 栈排成恒等排列的输入。"
+        }
+      }
+    }
+  }
 }
